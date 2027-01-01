@@ -1,0 +1,259 @@
+/* Light theme only, even if the device uses dark mode */
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f3f5f4;
+  color: #1b2420;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.card {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #d9dfdc;
+  border-radius: 10px;
+}
+
+/* Form */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 4px;
+  padding: 0 12px;
+  background: #ffffff;
+  color: #1b2420;
+  border: 1px solid #84908a;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 16px; /* stops iPhones from zooming in on the input */
+  font-weight: 400;
+}
+
+.hint {
+  margin-top: 12px;
+  color: #4a5650;
+  font-size: 14px;
+}
+
+.errors {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: #fdecea;
+  color: #8f1d14;
+  border: 1px solid #e9b4af;
+  border-radius: 6px;
+  list-style: none;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  background: #1d5c42;
+  color: #ffffff;
+  border: 1px solid #1d5c42;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #164733;
+}
+
+button.secondary {
+  background: #ffffff;
+  color: #1d5c42;
+}
+
+button.secondary:hover {
+  background: #e9f1ed;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #6fb598;
+  outline-offset: 1px;
+}
+
+/* Search and status filter above the table */
+.filters {
+  margin-bottom: 16px;
+}
+
+.overdue-total {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e3e8e5;
+  text-align: left;
+  overflow-wrap: anywhere; /* long emails wrap instead of overflowing */
+}
+
+th {
+  color: #4a5650;
+  font-size: 14px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.status {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status.new {
+  background: #e0ecfb;
+  color: #174a85;
+}
+
+.status.contacted {
+  background: #fdf0cf;
+  color: #6b4a00;
+}
+
+.status.won {
+  background: #dcf2e4;
+  color: #17573a;
+}
+
+.status.lost {
+  background: #e8eaec;
+  color: #444c52;
+}
+
+/* Overdue leads */
+.overdue-row {
+  background: #fdecea;
+}
+
+.status.overdue {
+  background: #b3261e;
+  color: #ffffff;
+}
+
+.date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+/* Phone screens: show each lead as a small block instead of a wide row */
+@media (max-width: 700px) {
+  .page {
+    padding: 20px 12px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  thead {
+    display: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  tbody tr {
+    padding: 12px 0;
+    border-bottom: 1px solid #d9dfdc;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  /* Give the red background some space around the text */
+  tbody tr.overdue-row {
+    margin: 0 -10px;
+    padding: 12px 10px;
+  }
+
+  td {
+    display: flex;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: none;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 115px;
+    color: #4a5650;
+    font-weight: 600;
+  }
+
+  td button {
+    width: 100%;
+    margin-top: 4px;
+  }
+}
